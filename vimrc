@@ -1,19 +1,39 @@
 set nocompatible
-filetype off
-set rtp+=~/.vim/bundle/Vundle.vim
-call vundle#begin()
-Plugin 'VundleVim/Vundle.vim'
 
-" vim config
+call plug#begin()
+
+Plug 'mileszs/ack.vim'
+Plug 'bling/vim-airline'
+Plug 'altercation/vim-colors-solarized'
+Plug 'flazz/vim-colorschemes'
+Plug 'xolox/vim-colorscheme-switcher'
+Plug 'kien/ctrlp.vim'
+Plug 'easymotion/vim-easymotion'
+Plug 'tpope/vim-fugitive'
+Plug 'sjl/gundo.vim'
+" required for vim-colorscheme-switcher
+Plug 'xolox/vim-misc'
+Plug 'scrooloose/nerdcommenter'
+Plug 'scrooloose/nerdtree', { 'on': 'NERDTreeToggle' }
+Plug 'tpope/vim-rails'
+Plug 'ngmy/vim-rubocop'
+Plug 'vim-ruby/vim-ruby'
+Plug 'tpope/vim-sensible'
+Plug 'ervandew/supertab'
+Plug 'scrooloose/syntastic'
+Plug 'godlygeek/tabular'
+Plug 'tpope/vim-surround'
+Plug 'SirVer/ultisnips'
+
+call plug#end()
+
 let mapleader=","
 
 set t_Co=256
 set encoding=utf-8
 set number
 set hlsearch
-set ruler
 set scrolloff=10
-set laststatus=2
 set history=1024
 set tabstop=2
 set expandtab
@@ -31,41 +51,13 @@ set undodir=~/.vim/undo//
 set undofile
 set undolevels=64
 set writebackup
-" set textwidth=80
 set colorcolumn=+1
-
-Plugin 'scrooloose/nerdtree'
-Plugin 'scrooloose/syntastic'
-Plugin 'altercation/vim-colors-solarized'
-Plugin 'kien/ctrlp.vim'
-Plugin 'bling/vim-airline'
-Plugin 'scrooloose/nerdcommenter'
-Plugin 'godlygeek/tabular'
-Plugin 'tpope/vim-fugitive'
-Plugin 'sheerun/vim-polyglot'
-Plugin 'sjl/gundo.vim'
-Plugin 'ervandew/supertab'
-Plugin 'tpope/vim-surround'
-Plugin 'flazz/vim-colorschemes'
-" required for vim-colorscheme-switcher
-Plugin 'xolox/vim-misc'
-Plugin 'xolox/vim-colorscheme-switcher'
-Plugin 'vim-ruby/vim-ruby'
-Plugin 'tpope/vim-rails'
-Plugin 'ngmy/vim-rubocop'
-Plugin 'mileszs/ack.vim'
-
-call vundle#end()
-filetype plugin indent on
+set visualbell
 
 " nerdtree
 map <C-n> :NERDTreeToggle<CR>
 
-" syntastic
-" let g:NERDTreeDirArrows=0
-
 " vim-colors-solarized
-syntax enable
 set background=dark
 let g:solarized_termcolors=256
 colorscheme solarized
